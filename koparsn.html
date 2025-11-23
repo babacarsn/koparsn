@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>koparsn — Mini plateforme</title>
+  <link rel="stylesheet" href="koparsn.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <div class="logo">K</div>
+          <div>
+            <div style="font-weight:800">koparsn</div>
+            <div class="small">SUNU MOMEEL — </div>
+          </div>
+        </div>
+        <div class="nav-links">
+          <button data-view="home" class="active">Accueil</button>
+          <button data-view="depot">Dépôt</button>
+          <button data-view="retrait">Retrait</button>
+          <button data-view="transactions">Transactions</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <section id="mainView">
+        <!-- Home view -->
+        <div class="card" id="view-home">
+          <h2>Bienvenue sur <span style="color:#0b6bfd">koparsn</span></h2>
+          <p class="muted">Koparsn – Votre assistant financier personnel
+Koparsn est une application simple et intuitive qui vous aide à gérer vos finances au quotidien. Suivez vos dépenses, consultez votre solde, effectuez des dépôts et retraits, et consultez l’historique de vos transactions en toute sécurité. Avec Koparsn, prenez le contrôle de votre argent facilement, où que vous soyez..</p>
+
+          <div style="display:flex;gap:12px;margin-top:16px;align-items:center;flex-wrap:wrap">
+            <div style="flex:1" class="card">
+              <div class="small">Solde actuel</div>
+              <div class="balance" id="balanceDisplay">0.00 XOF</div>
+            </div>
+
+            <div style="flex:1" class="card">
+              <div class="small">Dernière opération</div>
+              <div id="lastTx" class="muted">Aucune opération</div>
+            </div>
+          </div>
+
+          <hr style="margin:18px 0;border:none;border-top:1px solid #eef6ff" />
+
+          <h3>Raccourcis</h3>
+          <div style="display:flex;gap:10px;margin-top:10px">
+            <button class="btn btn-primary" data-view="depot">Faire un dépôt</button>
+            <button class="btn btn-danger" data-view="retrait">Faire un retrait</button>
+            <button class="btn" data-view="transactions">Voir les transactions</button>
+          </div>
+        </div>
+
+        <!-- Depot view -->
+        <div class="card" id="view-depot" style="display:none">
+          <h2>Dépôt</h2>
+          <form id="formDeposit">
+            <label>Montant (XOF)</label>
+            <input type="number" id="depositAmount" min="0.01" step="0.01" placeholder="Ex: 10000" required />
+            <label>Motif (optionnel)</label>
+            <input type="text" id="depositNote" placeholder="Ex: Salaire, cadeau..." />
+            <div style="margin-top:12px">
+              <button type="submit" class="btn btn-primary">Confirmer dépôt</button>
+              <button type="button" class="btn" data-view="home">Annuler</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Retrait view -->
+        <div class="card" id="view-retrait" style="display:none">
+          <h2>Retrait</h2>
+          <form id="formWithdraw">
+            <label>Montant (XOF)</label>
+            <input type="number" id="withdrawAmount" min="0.01" step="0.01" placeholder="Ex: 5000" required />
+            <label>Motif (optionnel)</label>
+            <input type="text" id="withdrawNote" placeholder="Ex: Retrait distributeur..." />
+            <div style="margin-top:12px">
+              <button type="submit" class="btn btn-danger">Confirmer retrait</button>
+              <button type="button" class="btn" data-view="home">Annuler</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Transactions view -->
+        <div class="card" id="view-transactions" style="display:none">
+          <h2>Historique des transactions</h2>
+          <div class="tx-list" id="txList">
+            <div class="muted">Aucune transaction pour le moment.</div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn" id="clearTx">Effacer l'historique</button>
+            <button class="btn" id="exportTx">Exporter (JSON)</button>
+          </div>
+        </div>
+
+      </section>
+
+      <aside>
+        <div class="card">
+          <!-- <div class="small">Résumé rapide</div> -->
+          <div style="margin-top:12px">
+            <div class="small">Solde</div>
+            <div class="balance" id="sideBalance">0.00 XOF</div>
+          </div>
+          <hr style="margin:14px 0;border:none;border-top:1px solid #eef6ff" />
+          <div class="small">Actions rapides</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+            <button class="btn btn-primary" data-view="depot">Dépôt</button>
+            <button class="btn btn-danger" data-view="retrait">Retrait</button>
+            <button class="btn" data-view="transactions">Transactions</button>
+          </div>
+        </div>
+
+        <div style="height:18px"></div>
+
+        <div class="card">
+          <div class="small">Aide / Info</div>
+          <p class="muted" style="margin-top:8px">veuillez me contactez sur 77 534 30 75 </p>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      &copy; <strong>koparsn</strong> — babacarsamb3075@gmail.com
+    </footer>
+  </main>
+
+  <script src="koparsn.js"></script>
+</body>
+</html>
